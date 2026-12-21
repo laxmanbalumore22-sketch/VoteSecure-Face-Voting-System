@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+venv/
+.venv/
+.env
+*.db
+*.sqlite
+*.sqlite3
+static/faces/*
+!static/faces/.gitkeep
+
+# Exclude voter photographs from static root
+static/*.jpg
+static/*.jpeg
+static/*.png

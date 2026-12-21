@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | VoteSecure</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        .sidebar {
+            width: 250px;
+            height: 100vh;
+            background: #0f172a;
+            color: white;
+            position: fixed;
+            top: 0;
+            left: 0;
+            padding: 25px 18px;
+        }
+
+        .brand {
+            font-size: 25px;
+            font-weight: 800;
+            margin-bottom: 40px;
+            padding-left: 10px;
+        }
+
+        .brand span {
+            color: #38bdf8;
+        }
+
+        .sidebar a {
+            display: block;
+            text-decoration: none;
+            color: #cbd5e1;
+            padding: 14px 15px;
+            margin-bottom: 8px;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #1e40af;
+            color: white;
+        }
+
+        .main {
+            margin-left: 250px;
+            padding: 30px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .topbar h2 {
+            font-size: 24px;
+        }
+
+        .admin-label {
+            background: white;
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .welcome {
+            background: linear-gradient(120deg, #1d4ed8, #2563eb);
+            color: white;
+            padding: 30px;
+            border-radius: 14px;
+            margin-bottom: 30px;
+        }
+
+        .welcome h1 {
+            font-size: 25px;
+            margin-bottom: 10px;
+        }
+
+        .welcome p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .section-title {
+            font-size: 19px;
+            margin-bottom: 18px;
+            margin-top: 25px;
+        }
+
+        .action-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .action-card {
+            background: white;
+            border-radius: 12px;
+            padding: 22px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+            border: 1px solid #e2e8f0;
+        }
+
+        .card-icon {
+            font-size: 27px;
+            margin-bottom: 15px;
+        }
+
+        .action-card h3 {
+            font-size: 15px;
+            margin-bottom: 10px;
+        }
+
+        .action-card p {
+            font-size: 12px;
+            color: #64748b;
+            line-height: 1.6;
+            margin-bottom: 18px;
+        }
+
+        .stat-value {
+            font-size: 28px;
+            font-weight: 800;
+            color: #2563eb;
+            margin: 8px 0;
+        }
+
+        .action-btn {
+            display: inline-block;
+            text-decoration: none;
+            background: #2563eb;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 7px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .action-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 45px;
+            color: #94a3b8;
+            font-size: 12px;
+        }
+
+        @media (max-width: 1100px) {
+            .action-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 700px) {
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+            }
+
+            .main {
+                margin-left: 0;
+                padding: 18px;
+            }
+
+            .action-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .topbar {
+                gap: 12px;
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <aside class="sidebar">
+        <div class="brand">Vote<span>Secure</span></div>
+
+        <a href="{{ url_for('admin_dashboard') }}" class="active">📊 Dashboard</a>
+        <a href="{{ url_for('home') }}">➕ Register Voter</a>
+        <a href="{{ url_for('manage_voters') }}">👥 Manage Voters</a>
+        <a href="{{ url_for('results') }}">📈 Election Results</a>
+        <a href="{{ url_for('login') }}">🔐 Voter Login</a>
+        <a href="{{ url_for('logout') }}">🚪 Logout</a>
+    </aside>
+
+    <main class="main">
+
+        <div class="topbar">
+            <h2>Dashboard Overview</h2>
+            <div class="admin-label">👤 Administrator</div>
+        </div>
+
+        <section class="welcome">
+            <h1>Welcome to VoteSecure 👋</h1>
+            <p>Manage voter registration, monitor election participation and view election statistics.</p>
+        </section>
+
+        <h2 class="section-title">Election Statistics</h2>
+
+        <div class="action-grid">
+
+            <div class="action-card">
+                <div class="card-icon">👥</div>
+                <h3>Total Registered Voters</h3>
+                <div class="stat-value">{{ total_voters }}</div>
+                <p>Total voters registered in the system.</p>
+            </div>
+
+            <div class="action-card">
+                <div class="card-icon">🗳️</div>
+                <h3>Total Votes Cast</h3>
+                <div class="stat-value">{{ total_votes }}</div>
+                <p>Successfully submitted votes.</p>
+            </div>
+
+            <div class="action-card">
+                <div class="card-icon">⏳</div>
+                <h3>Pending Voters</h3>
+                <div class="stat-value">{{ pending_voters }}</div>
+                <p>Registered voters who have not voted.</p>
+            </div>
+
+            <div class="action-card">
+                <div class="card-icon">📊</div>
+                <h3>Voting Percentage</h3>
+                <div class="stat-value">{{ voting_percentage }}%</div>
+                <p>Overall voting participation.</p>
+            </div>
+
+        </div>
+
+        <h2 class="section-title">System Management</h2>
+
+        <div class="action-grid">
+
+            <div class="action-card">
+                <div class="card-icon">➕</div>
+                <h3>Register Voter</h3>
+                <p>Register new voters and capture their face information securely.</p>
+                <a href="{{ url_for('home') }}" class="action-btn">Register Now</a>
+            </div>
+
+            <div class="action-card">
+                <div class="card-icon">👥</div>
+                <h3>Manage Voters</h3>
+                <p>View registered voters, check voting status and manage pending records.</p>
+                <a href="{{ url_for('manage_voters') }}" class="action-btn">Manage Voters</a>
+            </div>
+
+            <div class="action-card">
+                <div class="card-icon">🔐</div>
+                <h3>Face Authentication</h3>
+                <p>Allow voters to verify their identity using face recognition.</p>
+                <a href="{{ url_for('login') }}" class="action-btn">Voter Login</a>
+            </div>
+
+            <div class="action-card">
+                <div class="card-icon">📈</div>
+                <h3>Election Results</h3>
+                <p>View the overall election results and candidate vote counts.</p>
+                <a href="{{ url_for('results') }}" class="action-btn">View Results</a>
+            </div>
+
+        </div>
+
+        <div class="footer">
+            © 2026 VoteSecure | Secure Face Recognition Voting System
+        </div>
+
+    </main>
+
+</body>
+</html>
+
+
+##new trying
+

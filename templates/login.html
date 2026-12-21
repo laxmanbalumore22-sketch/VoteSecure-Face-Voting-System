@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Voting System Login</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            height: 100vh;
+            display: flex;
+            background: #0b1220;
+        }
+
+        /* LEFT PANEL */
+        .left {
+            flex: 1;
+            background: linear-gradient(135deg, #0f172a, #1d4ed8, #06b6d4);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 60px;
+        }
+
+        .left h1 {
+            font-size: 34px;
+            margin-bottom: 10px;
+        }
+
+        .left p {
+            font-size: 14px;
+            opacity: 0.95;
+            line-height: 1.6;
+            color: #e0f2fe;
+        }
+
+        .badge {
+            margin-top: 20px;
+            background: rgba(255,255,255,0.15);
+            padding: 10px 14px;
+            border-radius: 25px;
+            display: inline-block;
+            font-size: 12px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        /* RIGHT PANEL */
+        .right {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle at top, #f8fafc, #e2e8f0);
+        }
+
+        /* CARD */
+        .card {
+            width: 360px;
+            background: white;
+            padding: 35px;
+            border-radius: 16px;
+
+            box-shadow:
+                0 20px 40px rgba(0,0,0,0.15),
+                0 1px 3px rgba(0,0,0,0.1);
+
+            border-top: 4px solid #2563eb;
+        }
+
+        h2 {
+            margin-bottom: 5px;
+            color: #0f172a;
+            font-weight: 700;
+        }
+
+        .sub {
+            font-size: 13px;
+            color: #64748b;
+            margin-bottom: 20px;
+        }
+
+        label {
+            font-size: 13px;
+            font-weight: 600;
+            color: #334155;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        select {
+            width: 100%;
+            padding: 11px;
+            border-radius: 10px;
+            border: 1px solid #cbd5e1;
+            margin-bottom: 20px;
+            background: #f8fafc;
+            transition: 0.2s;
+            font-size: 14px;
+        }
+
+        select:focus {
+            border-color: #2563eb;
+            background: white;
+            outline: none;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+
+            background: linear-gradient(90deg, #1d4ed8, #06b6d4);
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+
+            transition: 0.3s;
+            box-shadow: 0 10px 20px rgba(37,99,235,0.3);
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 25px rgba(37,99,235,0.4);
+        }
+
+        .footer {
+            margin-top: 15px;
+            font-size: 11px;
+            text-align: center;
+            color: #94a3b8;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<!-- LEFT PANEL -->
+<div class="left">
+    <h1>🗳 Digital Voting System</h1>
+    <p>
+        Secure face-authenticated voting platform designed for transparent, fast and reliable elections.
+    </p>
+
+    <div class="badge">🔒 Secure • Fast • Verified</div>
+</div>
+
+<!-- RIGHT PANEL -->
+<div class="right">
+
+    <div class="card">
+
+        <h2>Welcome Back</h2>
+        <div class="sub">Login using your Voter ID</div>
+
+        <form method="POST">
+
+            <label>Select Voter ID</label>
+
+            <select name="voter_id">
+                {% for user in users %}
+                    <option value="{{ user }}">{{ user }}</option>
+                {% endfor %}
+            </select>
+
+            <button type="submit">Continue</button>
+
+        </form>
+
+        <div class="footer">
+            Election System Portal • Secure Access
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

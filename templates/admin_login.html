@@ -1,0 +1,280 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login | VoteSecure</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Inter', sans-serif;
+            background: radial-gradient(circle at top, #1e3a8a, #0f172a, #020617);
+            overflow: hidden;
+            padding: 20px;
+        }
+
+        body::before,
+        body::after {
+            content: "";
+            position: fixed;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            filter: blur(90px);
+            z-index: 0;
+        }
+
+        body::before {
+            background: #3b82f6;
+            top: 5%;
+            left: 10%;
+        }
+
+        body::after {
+            background: #06b6d4;
+            bottom: 5%;
+            right: 10%;
+        }
+
+        .card {
+            position: relative;
+            z-index: 1;
+            width: 420px;
+            max-width: 100%;
+            padding: 40px 35px;
+            background: rgba(255,255,255,0.10);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 20px;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.4);
+            color: white;
+            text-align: center;
+        }
+
+        .logo {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 20px;
+            background: linear-gradient(135deg, #2563eb, #06b6d4);
+            font-size: 34px;
+            box-shadow: 0 8px 25px rgba(6,182,212,0.25);
+        }
+
+        h2 {
+            font-size: 23px;
+            font-weight: 700;
+            margin-bottom: 9px;
+        }
+
+        .sub {
+            font-size: 12px;
+            color: #cbd5e1;
+            margin-bottom: 30px;
+        }
+
+        .field {
+            text-align: left;
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            font-size: 12px;
+            font-weight: 500;
+            margin-bottom: 8px;
+            color: #e2e8f0;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 10px;
+            background: rgba(255,255,255,0.95);
+            color: #172033;
+            font-family: inherit;
+            font-size: 13px;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        input:focus {
+            border-color: #06b6d4;
+            box-shadow: 0 0 0 3px rgba(6,182,212,0.18);
+        }
+
+        .password-box {
+            position: relative;
+        }
+
+        .password-box input {
+            padding-right: 65px;
+        }
+
+        .toggle {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: transparent;
+            color: #2563eb;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            width: auto;
+            padding: 5px;
+        }
+
+        .toggle:hover {
+            color: #0891b2;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 14px;
+            margin-top: 8px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(90deg, #2563eb, #06b6d4);
+            color: white;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(6,182,212,0.3);
+        }
+
+        .error {
+            background: rgba(239,68,68,0.16);
+            border: 1px solid rgba(248,113,113,0.4);
+            color: #fecaca;
+            padding: 11px;
+            border-radius: 9px;
+            font-size: 12px;
+            margin-bottom: 18px;
+        }
+
+        .footer {
+            margin-top: 25px;
+            padding-top: 18px;
+            border-top: 1px solid rgba(255,255,255,0.13);
+            font-size: 11px;
+            color: #cbd5e1;
+            line-height: 1.8;
+        }
+
+        @media(max-width: 480px) {
+            .card {
+                padding: 32px 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <div class="logo">🛡️</div>
+
+    <h2>Admin Secure Login</h2>
+
+    <div class="sub">
+        Welcome to VoteSecure Election Management System
+    </div>
+
+    {% if error %}
+        <div class="error">{{ error }}</div>
+    {% endif %}
+
+    <form method="POST">
+
+        <div class="field">
+            <label>Username</label>
+            <input
+                type="text"
+                name="username"
+                placeholder="Enter your username"
+                autocomplete="username"
+                required
+            >
+        </div>
+
+        <div class="field">
+            <label>Password</label>
+
+            <div class="password-box">
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Enter your password"
+                    autocomplete="current-password"
+                    required
+                >
+
+                <button
+                    type="button"
+                    class="toggle"
+                    onclick="togglePassword()"
+                >
+                    SHOW
+                </button>
+            </div>
+        </div>
+
+        <button type="submit" class="login-btn">
+            Access Admin Panel →
+        </button>
+
+    </form>
+
+    <div class="footer">
+        🗳 VoteSecure Election Management System
+        <br>
+        Secure • Transparent • Digital
+    </div>
+
+</div>
+
+<script>
+    function togglePassword() {
+        const password = document.getElementById("password");
+        const button = document.querySelector(".toggle");
+
+        if (password.type === "password") {
+            password.type = "text";
+            button.textContent = "HIDE";
+        } else {
+            password.type = "password";
+            button.textContent = "SHOW";
+        }
+    }
+</script>
+
+</body>
+</html>
